@@ -36,6 +36,25 @@ VIRTUAL_ENV=silica-benchmark/.venv-mace uv pip install torch==2.14.1 --index-url
 VIRTUAL_ENV=silica-benchmark/.venv-mace uv pip install mace-torch==0.3.16 ipykernel
 ```
 
+Rebuilt 2026-11-25 for the RTX 5070 (sm_120), which cu126 wheels cannot run ("no kernel image"). The Windows driver
+572.90 (R570) supports CUDA up to 12.8, so cu130 wheels are out and the newest usable torch is 2.11.0+cu128:
+
+```bash
+uv venv silica-benchmark/.venv-mace --python 3.11
+VIRTUAL_ENV=silica-benchmark/.venv-mace uv pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+VIRTUAL_ENV=silica-benchmark/.venv-mace uv pip install mace-torch==0.3.17 ipykernel   # still pins e3nn==0.4.4
+VIRTUAL_ENV=silica-benchmark/.venv-mace uv pip install cuequivariance-torch cuequivariance-ops-torch-cu12   # 0.14.0; MD speed-up
+```
+
+For MD, load the model with `MACECalculator(..., default_dtype="float32", enable_cueq=True)`. On the RTX 5070 Laptop
+this is 4.6× faster at 648 atoms (40 vs 174 ms per energy+forces+stress) with 5× less GPU memory; forces match the
+e3nn kernels to 6e-5 eV/Å. See `results/md_cost/`. Keep GPU memory below ~4.5 GB under WSL: above that, memory is
+paged and steps get 30–50× slower, and on 2026-11-28 two GPU jobs at once crashed WSL.
+
+Without `unzip`, extract the download with Python's `zipfile`. To rebuild `data/splits/` from the frozen
+`split_v1.json` without re-deriving the split, run `scripts/rebuild_splits.py` (it asserts the E0s match), then
+`scripts/make_subsets.py`. `lc_plan_v1.json` should come out byte-identical.
+
 Foundation model: `mace_mp(model="medium")`, the original MACE-MP-0 (MIT license, 4.7M params, cutoff 6 Å), cached in
 `~/.cache/mace/`. Not used: `mace-matpes-r2scan-0` (closer to SCAN, but Academic Software License).
 

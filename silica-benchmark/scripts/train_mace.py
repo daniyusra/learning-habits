@@ -23,7 +23,8 @@ import predict_mace  # noqa: E402
 
 ROOT = Path("silica-benchmark").resolve()
 # max epochs and evaluation interval per N: about 1000 / 1500 / 2500 / 4500 gradient steps (batch 2), early stopping on top
-SCHEDULE = {10: (200, 5), 30: (100, 2), 100: (50, 1), 300: (30, 1)}
+SCHEDULE = {10: (200, 5), 30: (100, 2), 100: (50, 1), 300: (30, 1),
+            2445: (20, 1)}  # 2445 = the whole pool minus val (check 2 model, added 2026-11-25), ~24k steps max
 SCAN_E0 = {8: -0.66320916, 14: -4.06855316}
 MP0_E0 = {8: -7.2845988273620605, 14: -7.694793224334717}
 ARCH = ["--model=MACE", "--r_max=6.0", "--num_radial_basis=10", "--num_cutoff_basis=5", "--max_ell=3",

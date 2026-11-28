@@ -1,0 +1,19 @@
+{
+ "tag": "mace64",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "torch": "2.11.0+cu128",
+ "rows": [
+  {
+   "density": 2.2,
+   "natoms": 192,
+   "ms_per_step": 191.06690399999593,
+   "peak_gpu_gb": 1.758397952
+  },
+  {
+   "density": 2.65,
+   "natoms": 192,
+   "ms_per_step": 220.9651919999942,
+   "peak_gpu_gb": 2.064154112
+  }
+ ]
+}

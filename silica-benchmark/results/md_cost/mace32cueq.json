@@ -1,0 +1,43 @@
+{
+ "tag": "mace32cueq",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "torch": "2.11.0+cu128",
+ "rows": [
+  {
+   "density": 2.2,
+   "natoms": 192,
+   "ms_per_step": 34.74465049976061,
+   "peak_gpu_gb": 0.19116544
+  },
+  {
+   "density": 2.65,
+   "natoms": 192,
+   "ms_per_step": 32.60383800034106,
+   "peak_gpu_gb": 0.224332288
+  },
+  {
+   "density": 2.2,
+   "natoms": 648,
+   "ms_per_step": 41.71258649967058,
+   "peak_gpu_gb": 0.598291968
+  },
+  {
+   "density": 2.65,
+   "natoms": 648,
+   "ms_per_step": 39.550023000174406,
+   "peak_gpu_gb": 0.709960704
+  },
+  {
+   "density": 2.2,
+   "natoms": 1536,
+   "ms_per_step": 60.77653400006966,
+   "peak_gpu_gb": 1.385240576
+  },
+  {
+   "density": 2.65,
+   "natoms": 1536,
+   "ms_per_step": 66.74488499947984,
+   "peak_gpu_gb": 1.653216256
+  }
+ ]
+}
