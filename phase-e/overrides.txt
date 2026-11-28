@@ -1,0 +1,6 @@
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+torchaudio==2.7.1+cu128
+emmet-core==0.84.2
+lmdb<2
+smact<4
